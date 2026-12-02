@@ -2,7 +2,7 @@ name: Update GitHub Stats
 
 on:
   schedule:
-    # Roda todo dia às 03:15 UTC (00:15 horário de Brasília)
+    # Corre todos os dias às 03:15 UTC (00:15 horário de Brasília)
     - cron: '15 3 * * *'
   workflow_dispatch:
 
@@ -15,15 +15,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Baixar SVGs atualizados
+      - name: Transferir SVGs atualizados
         run: |
           mkdir -p assets
           curl -fSL --retry 3 --retry-delay 5 -A "Mozilla/5.0" "https://streak-stats.demolab.com?user=Welberrr&theme=tokyonight" -o assets/streak.svg
-          curl -fSL --retry 3 --retry-delay 5 -A "Mozilla/5.0" "https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" -o assets/top-langs.svg
+          if curl -fSL --retry 2 --retry-delay 5 -A "Mozilla/5.0" "https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" -o assets/top-langs.tmp.svg; then
+            mv assets/top-langs.tmp.svg assets/top-langs.svg
+          else
+            rm -f assets/top-langs.tmp.svg
+            echo "top-langs indisponível (503) — a manter a versão anterior."
+          fi
 
-      - name: Salvar alterações no repositório
+      - name: Guardar alterações no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/streak.svg assets/top-langs.svg
+          git add assets/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update github stats" && git push)
