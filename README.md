@@ -55,7 +55,7 @@ Uno conhecimento técnico em desenvolvimento de sistemas com forte capacidade de
 
 <div align="center">
   <a href="https://github.com/Welberrr">
-    <img height="170" src="https://streak-stats.demolab.com?user=Welberrr&theme=tokyonight" />
+    <img height="170" src="./assets/streak.svg" />
     <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" />
   </a>
 </div>
