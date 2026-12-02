@@ -18,8 +18,8 @@ jobs:
       - name: Baixar SVGs atualizados
         run: |
           mkdir -p assets
-          curl -fSL "https://streak-stats.demolab.com?user=Welberrr&theme=tokyonight" -o assets/streak.svg
-          curl -fSL "https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" -o assets/top-langs.svg
+          curl -fSL --retry 3 --retry-delay 5 -A "Mozilla/5.0" "https://streak-stats.demolab.com?user=Welberrr&theme=tokyonight" -o assets/streak.svg
+          curl -fSL --retry 3 --retry-delay 5 -A "Mozilla/5.0" "https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" -o assets/top-langs.svg
 
       - name: Salvar alterações no repositório
         run: |
