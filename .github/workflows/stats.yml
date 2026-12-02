@@ -1,4 +1,4 @@
-name: GitHub-Profile-Summary-Cards
+name: Update GitHub Stats
 
 on:
   schedule:
@@ -7,16 +7,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  update-stats:
     runs-on: ubuntu-latest
-    name: build
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          USERNAME: Welberrr
+
+      - name: Baixar SVGs atualizados
+        run: |
+          mkdir -p assets
+          curl -fSL "https://streak-stats.demolab.com?user=Welberrr&theme=tokyonight" -o assets/streak.svg
+          curl -fSL "https://github-readme-stats.vercel.app/api/top-langs/?username=Welberrr&layout=compact&langs_count=8&theme=tokyonight" -o assets/top-langs.svg
+
+      - name: Salvar alterações no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/streak.svg assets/top-langs.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update github stats" && git push)
